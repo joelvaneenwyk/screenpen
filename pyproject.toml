@@ -1,0 +1,68 @@
+[project]
+name = "screenpen"
+dynamic = ["version"]
+description = "Screen annotation software which allows drawing directly on the screen."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Robert Susik" },
+    { email = "robert.susik@gmail.com" }
+]
+requires-python = ">=3.9"
+dependencies = [
+    "matplotlib>=3.9.4",
+    "numpy>=2.0.2",
+    "pyqt5>=5.15.11",
+]
+classifiers=[
+    #"Development Status :: 3 - Alpha ",
+    "Environment :: X11 Applications :: Qt",
+    "Framework :: Matplotlib",
+    "Intended Audience :: Education",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.7",
+    "Topic :: Communications :: Conferencing",
+    "Topic :: Education",
+    "Topic :: Multimedia :: Graphics :: Capture :: Screen Capture",
+    "Topic :: Multimedia :: Graphics :: Presentation",
+]
+
+[tool.uv]
+package = true
+managed = true
+link-mode = "copy"
+
+# The following dependencies are required to work around issues with PyQt5
+#   - https://github.com/astral-sh/uv/issues/7005
+#   - https://github.com/astral-sh/uv/issues/9907
+#   - https://github.com/astral-sh/uv/issues/9711
+constraint-dependencies = [
+  "PyQt5-Qt5==5.15.2 ; platform_system == 'Windows'",
+  "PyQt5-Qt5>=5.15.14 ; platform_system != 'Windows'",
+]
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project.scripts]
+screenpen = "screenpen.__main__:main"
+
+[tool.setuptools]
+include-package-data = true
+zip-safe = false
+package-data = { "screenpen" = ["utils/*"] }
+package-dir = { "" = "." }
+
+[tool.distutils.bdist_wheel]
+universal = 1
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[project.urls]
+homepage = "https://rsusik.github.io/screenpen/"
