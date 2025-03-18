@@ -14,7 +14,6 @@ dependencies = [
     "setuptools>=76.1.0",
 ]
 classifiers = [
-    #"Development Status :: 3 - Alpha ",
     "Environment :: X11 Applications :: Qt",
     "Framework :: Matplotlib",
     "Intended Audience :: Education",
@@ -30,8 +29,30 @@ classifiers = [
     "Topic :: Multimedia :: Graphics :: Presentation",
 ]
 
+[project.scripts]
+screenpen = "screenpen.__main__:main"
+
+[project.urls]
+homepage = "https://rsusik.github.io/screenpen/"
+
 [project.optional-dependencies]
 qt5 = ["pyqt5>=5.15.11"]
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = true
+zip-safe = false
+package-data = { "screenpen" = ["utils/*"] }
+package-dir = { "" = "." }
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.distutils.bdist_wheel]
+universal = 1
 
 [tool.uv]
 package = true
@@ -47,10 +68,6 @@ constraint-dependencies = [
     "PyQt5-Qt5>=5.15.14 ; platform_system != 'Windows'",
 ]
 
-[build-system]
-requires = ["setuptools", "wheel"]
-build-backend = "setuptools.build_meta"
-
 [dependency-groups]
 dev = [
     "isort>=6.0.1",
@@ -62,24 +79,6 @@ dev = [
     "types-python-dateutil>=2.9.0.20241206",
     "types-setuptools>=76.0.0.20250313",
 ]
-
-[project.scripts]
-screenpen = "screenpen.__main__:main"
-
-[tool.setuptools]
-include-package-data = true
-zip-safe = false
-package-data = { "screenpen" = ["utils/*"] }
-package-dir = { "" = "." }
-
-[tool.distutils.bdist_wheel]
-universal = 1
-
-[tool.setuptools.packages.find]
-where = ["."]
-
-[project.urls]
-homepage = "https://rsusik.github.io/screenpen/"
 
 [tool.ruff]
 line-length = 120
