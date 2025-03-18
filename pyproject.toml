@@ -13,6 +13,7 @@ dependencies = [
     "matplotlib>=3.9.4",
     "numpy>=2.0.2",
     "pyqt5>=5.15.11",
+    "setuptools>=76.1.0",
 ]
 classifiers=[
     #"Development Status :: 3 - Alpha ",
