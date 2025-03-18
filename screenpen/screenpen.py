@@ -5,9 +5,17 @@
 # Email:        robert.susik@gmail.com
 # ----------------------------------------------------------------------------
 
-#from .version import __version__  # noqa: F401,E402
+import importlib
+import os
+import platform
+from time import sleep
+from types import SimpleNamespace
+from xml.dom import minidom
 
 import pkg_resources
+from PIL import Image, ImageGrab, UnidentifiedImageError
+
+from screenpen.version import __version__
 
 try:
     import PyQt5
@@ -38,29 +46,23 @@ try:
 except pkg_resources.DistributionNotFound:
     pass
 
+import configparser
 import subprocess
 import sys
 from datetime import datetime
-import configparser
 from itertools import groupby
 
 if pyqt_version == 5:
-    from PyQt5 import QtGui
-    from PyQt5 import QtWidgets
-    from PyQt5 import QtCore
-    from PyQt5.QtWidgets import QMainWindow, QApplication, QDesktopWidget
-    from PyQt5.QtCore import QPoint, Qt, QSize
-    from PyQt5.QtWidgets import QToolBar, QAction, QDialog, QToolButton, QMenu, QColorDialog
-    from PyQt5.QtGui import (
-        QIcon, QPalette, QColor, QCursor,
-        QPixmap, QKeySequence
-    )
-
-    from PyQt5.QtWidgets import (
-        QDialogButtonBox, QLabel, QPushButton, QVBoxLayout, QListWidget, QListWidgetItem, QHBoxLayout, QGridLayout,
-        QPlainTextEdit,
-        QShortcut
-    )
+    from PyQt5 import QtCore, QtGui, QtWidgets
+    from PyQt5.QtCore import QPoint, QSize, Qt
+    from PyQt5.QtGui import (QColor, QCursor, QIcon, QKeySequence, QPalette,
+                             QPixmap, QScreen, QGuiApplication)
+    from PyQt5.QtWidgets import (QAction, QApplication, QColorDialog, QDialog,
+                                 QDialogButtonBox, QGridLayout, QHBoxLayout,
+                                 QLabel, QListWidget, QListWidgetItem,
+                                 QMainWindow, QMenu, QPlainTextEdit,
+                                 QPushButton, QShortcut, QToolBar, QToolButton,
+                                 QVBoxLayout)
 
     def _create_palette():
         return QPalette()
@@ -192,24 +194,17 @@ if pyqt_version == 5:
 
 
 elif pyqt_version == 6:
-    from PyQt6 import QtGui
-    from PyQt6 import QtWidgets
-    from PyQt6 import QtCore
-    from PyQt6.QtWidgets import QMainWindow, QApplication #, QDesktopWidget
-    from PyQt6.QtCore import QPoint, Qt, QSize
-    from PyQt6.QtWidgets import QToolBar, QDialog, QToolButton, QMenu, QColorDialog
-    from PyQt6.QtGui import (
-        QGuiApplication,
-        QIcon, QPalette, QColor, QCursor,
-        QPixmap, QKeySequence,
-        QAction, QShortcut
-    )
-
-    from PyQt6.QtWidgets import (
-        QDialogButtonBox, QLabel, QPushButton, QVBoxLayout, QListWidget, QListWidgetItem, QHBoxLayout, QGridLayout,
-        QPlainTextEdit,
-        #QShortcut
-    )
+    from PyQt6 import QtCore, QtGui, QtWidgets
+    from PyQt6.QtCore import QPoint, QSize, Qt
+    from PyQt6.QtGui import (QAction, QColor, QCursor, QGuiApplication, QIcon,
+                             QKeySequence, QPalette, QPixmap, QScreen,
+                             QShortcut)
+    from PyQt6.QtWidgets import (QApplication, QColorDialog,  # QShortcut
+                                 QDialog, QDialogButtonBox, QGridLayout,
+                                 QHBoxLayout, QLabel, QListWidget,
+                                 QListWidgetItem, QMainWindow, QMenu,
+                                 QPlainTextEdit, QPushButton, QToolBar,
+                                 QToolButton, QVBoxLayout)
 
     def _create_palette():
         return QPalette()
@@ -343,23 +338,15 @@ elif pyqt_version == 6:
         'ok': QDialogButtonBox.StandardButton.Ok,
         'cancel': QDialogButtonBox.StandardButton.Cancel,
     }
-    
 
-import platform
-from xml.dom import minidom
-import os
-from types import SimpleNamespace
-import importlib
 
 from matplotlib.backends.qt_compat import QtCore, QtWidgets
-if QtCore.qVersion() >= "5.":
-    from matplotlib.backends.backend_qt5agg import (
-        FigureCanvas)
-else:
-    from matplotlib.backends.backend_qt4agg import (
-        FigureCanvas)
 
-from screenpen.version import __version__
+if QtCore.qVersion() >= "5.":
+    from matplotlib.backends.backend_qt5agg import FigureCanvas
+else:
+    from matplotlib.backends.backend_qt4agg import FigureCanvas
+
 
 dir_path = os.path.dirname(os.path.realpath(__file__))
 syntax_py_path = f'{dir_path}/utils/syntax.py'
@@ -1036,7 +1023,7 @@ def _get_screenshots_grim(screens):
     pixmaps = []
     for idx, screen in enumerate(screens):
         # name = s.name()
-        screen_geom = QDesktopWidget().screenGeometry(idx)
+        screen_geom = QScreen().screenGeometry(idx)
         x = screen_geom.x()
         y = screen_geom.y()
         w = screen_geom.width()
@@ -1067,11 +1054,7 @@ def _get_screenshots_grim(screens):
 
 
 def _grab_screen(screen_idx, screen):
-    if pyqt_version == 5:
-        screen_geom = QDesktopWidget().screenGeometry(screen_idx)
-    else:
-        screen_geom = QGuiApplication.screens()[screen_idx].geometry()
-
+    screen_geom = QGuiApplication.screens()[screen_idx].geometry()
     return (
         screen_geom, 
         screen.grabWindow(
@@ -1093,11 +1076,9 @@ def _get_screenshots_pyqt(screens):
 
 
 def _get_screenshots_pillow(screens):
-    from PIL import ImageGrab, Image, UnidentifiedImageError
-    from time import sleep
     screenshots = []
     for idx, screen in enumerate(screens):
-        screen_geom = QDesktopWidget().screenGeometry(idx)
+        screen_geom = screen.geometry()
         try:
             img = ImageGrab.grab(
                 bbox=(
