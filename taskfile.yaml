@@ -1,0 +1,14 @@
+# https://taskfile.dev
+
+version: '3'
+
+vars:
+  GREETING: Hello, World!
+
+tasks:
+  default:
+    cmds:
+      - cmd: rm -f uv.lock && uv sync
+      - cmd: uv run screenpen
+      - cmd: rm -f uv.lock && uv sync --all-extras
+      - cmd: uv run screenpen
