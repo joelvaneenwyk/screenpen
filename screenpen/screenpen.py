@@ -52,15 +52,13 @@ if pyqt_version == 5:
     from PyQt5.QtCore import QPoint, Qt, QSize
     from PyQt5.QtWidgets import QToolBar, QAction, QDialog, QToolButton, QMenu, QColorDialog
     from PyQt5.QtGui import (
-        QIcon, QScreen, QPalette, QColor, QCursor,
-        QSyntaxHighlighter, QPixmap, QKeySequence
+        QIcon, QPalette, QColor, QCursor,
+        QPixmap, QKeySequence
     )
 
     from PyQt5.QtWidgets import (
-        QApplication, QDialog, QDialogButtonBox, QLabel, QMainWindow,
-        QPushButton, QVBoxLayout, QListWidget, QListWidgetItem, QFormLayout,
-        QHBoxLayout, QGridLayout,
-        QLineEdit, QPlainTextEdit,
+        QDialogButtonBox, QLabel, QPushButton, QVBoxLayout, QListWidget, QListWidgetItem, QHBoxLayout, QGridLayout,
+        QPlainTextEdit,
         QShortcut
     )
 
@@ -202,16 +200,14 @@ elif pyqt_version == 6:
     from PyQt6.QtWidgets import QToolBar, QDialog, QToolButton, QMenu, QColorDialog
     from PyQt6.QtGui import (
         QGuiApplication,
-        QIcon, QScreen, QPalette, QColor, QCursor,
-        QSyntaxHighlighter, QPixmap, QKeySequence,
+        QIcon, QPalette, QColor, QCursor,
+        QPixmap, QKeySequence,
         QAction, QShortcut
     )
 
     from PyQt6.QtWidgets import (
-        QApplication, QDialog, QDialogButtonBox, QLabel, QMainWindow,
-        QPushButton, QVBoxLayout, QListWidget, QListWidgetItem, QFormLayout,
-        QHBoxLayout, QGridLayout,
-        QLineEdit, QPlainTextEdit,
+        QDialogButtonBox, QLabel, QPushButton, QVBoxLayout, QListWidget, QListWidgetItem, QHBoxLayout, QGridLayout,
+        QPlainTextEdit,
         #QShortcut
     )
 
@@ -349,9 +345,7 @@ elif pyqt_version == 6:
     }
     
 
-import numpy as np
 import platform
-from datetime import datetime
 from xml.dom import minidom
 import os
 from types import SimpleNamespace
@@ -360,11 +354,10 @@ import importlib
 from matplotlib.backends.qt_compat import QtCore, QtWidgets
 if QtCore.qVersion() >= "5.":
     from matplotlib.backends.backend_qt5agg import (
-        FigureCanvas, NavigationToolbar2QT as NavigationToolbar)
+        FigureCanvas)
 else:
     from matplotlib.backends.backend_qt4agg import (
-        FigureCanvas, NavigationToolbar2QT as NavigationToolbar)
-from matplotlib.figure import Figure
+        FigureCanvas)
 
 from screenpen.version import __version__
 
@@ -788,8 +781,8 @@ setattr(self, 'drawChart', drawChart)
                 self.addAction(f'{acol}', self._getIcon('rect_filled', {'FILL': acol, 'STROKE': 'none'}), self.setColor(avail_colors[acol]))
             )
         
-        penToolBar.addAction(self.addAction(f'Color Picker', self._getIcon('color_picker'), self.colorPicker()))
-        penToolBar.addAction(self.addAction(f'Eraser', self._getIcon('eraser'), self.setEraser()))
+        penToolBar.addAction(self.addAction('Color Picker', self._getIcon('color_picker'), self.colorPicker()))
+        penToolBar.addAction(self.addAction('Eraser', self._getIcon('eraser'), self.setEraser()))
 
         actionBar.addAction(self.addAction("Path", self._getIcon('path'), self.setAction('drawPath')))
         actionBar.addAction(self.addAction("Rect", self._getIcon('rect'), self.setAction('drawRect')))
@@ -1063,7 +1056,7 @@ def _get_screenshots_grim(screens):
                 screen_geom,
                 pixmap
             ))
-        except subprocess.CalledProcessError as e:
+        except subprocess.CalledProcessError:
             raise ScreenshotError('Grim is not available')
     for idx in range(len(screens)):
         try:
@@ -1121,7 +1114,7 @@ def _get_screenshots_pillow(screens):
                 img = img.crop((screen_geom.x(), screen_geom.y(), screen_geom.x()+screen.size().width(), screen_geom.y()+screen.size().height()))
             except Exception as e:
                 raise ScreenshotError('Pillow problem')
-        except Exception as e:
+        except Exception:
             raise ScreenshotError('Pillow problem')
         img = img.convert('RGB')
         data = img.tobytes('raw', 'RGB')
@@ -1143,7 +1136,6 @@ def _is_grim_installed():
 
 def _is_pillow_installed():
     try:
-        import PIL
         return True
     except:
         return False
@@ -1159,7 +1151,7 @@ def _get_screens(app):
             return _get_screenshots_grim(app.screens())
         else:
             raise ScreenshotError('Grim problem')
-    except ScreenshotError as e:
+    except ScreenshotError:
         pass
 
     try:
@@ -1167,7 +1159,7 @@ def _get_screens(app):
             return _get_screenshots_pillow(app.screens())
         else:
             raise ScreenshotError('Pillow problem')
-    except ScreenshotError as e:
+    except ScreenshotError:
         pass
 
     try:
@@ -1226,7 +1218,7 @@ def show_screen_selection(screens):
 
     for idx, scr in enumerate(screens):
         screen, screen_geom, screen_pixmap = scr
-        label = f'Screen {idx+1}' if idx > 0 else f'Main screen'
+        label = f'Screen {idx+1}' if idx > 0 else 'Main screen'
         btn = _getScreenButton(screen_pixmap, label)
         btn.released.connect(_getBtnAction(idx+1))
         dlg.layout.addWidget(btn , 1, idx)

@@ -2,8 +2,7 @@
 # from: https://wiki.python.org/moin/PyQt/Python%20syntax%20highlighting
 # this piece of code is under Modified BSD License (details under above link)
 
-import sys, re
-from enum import IntEnum
+import re
 
 from screenpen.screenpen import pyqt_version
 
