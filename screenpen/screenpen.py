@@ -18,13 +18,13 @@ from PIL import Image, ImageGrab, UnidentifiedImageError
 from screenpen.version import __version__
 
 try:
-    import PyQt5
+    import PyQt5  # noqa: F401  # type: ignore
 
     print('PyQt5 is installed.')
     pyqt_version = 5
 except ImportError:
     try:
-        import PyQt6
+        import PyQt6  # noqa: F401  # type: ignore
 
         print('PyQt6 is installed.')
         pyqt_version = 6
@@ -489,7 +489,7 @@ class ScreenPenWindow(QMainWindow):
             hotx = 2
         if hoty is None:
             hoty = 2
-        if type(cursor) == str:
+        if type(cursor) is str:
             pixm = QtGui.QPixmap.fromImage(
                 QtGui.QImage.fromData(
                     bytes(
@@ -500,9 +500,9 @@ class ScreenPenWindow(QMainWindow):
             )
             pixm = pixm.scaled(QSize(32, 32))
             self.setCursor(QCursor(pixm, int(hotx), int(hoty)))
-        elif type(cursor) == Qt.CursorShape:
+        elif type(cursor) is Qt.CursorShape:
             self.setCursor(QCursor(cursor))
-        elif type(cursor) == QPixmap:
+        elif type(cursor) is QPixmap:
             self.setCursor(QCursor(cursor, int(hotx), int(hoty)))
 
     def keyPressEvent(self, event):
@@ -713,28 +713,28 @@ setattr(self, 'drawChart', drawChart)
 
             self.resize(800, 600)
             self.code = QPlainTextEdit()
-            highlight = syntax.PythonHighlighter(self.code.document())
+            syntax.PythonHighlighter(self.code.document())
             self.code.zoomIn(4)
             self.code.setPlainText('')
 
-            l = QListWidget()
+            codes = QListWidget()
             for c in self.parent._codes:
                 ech = QListWidgetItem(c.label)
                 ech.code = c.code
                 ech.name = c.name
-                l.addItem(ech)
+                codes.addItem(ech)
 
             def code_clicked(c):
                 self.code.setPlainText(c.code)
 
-            l.itemClicked.connect(code_clicked)
+            codes.itemClicked.connect(code_clicked)
             self.layout = QVBoxLayout()
 
             buttons = QHBoxLayout()
             buttons.addWidget(self.buttonBox, 1)
 
             codelay = QHBoxLayout()
-            codelay.addWidget(l)
+            codelay.addWidget(codes)
             codelay.addWidget(self.code, 1)
 
             self.layout.addLayout(codelay)
@@ -1025,8 +1025,8 @@ setattr(self, 'drawChart', drawChart)
             super().append(el)
             self.current += 1
 
-        def extend(self, l):
-            for el in l:
+        def extend(self, input_list):
+            for el in input_list:
                 self.append(el)
 
         def undo(self):
@@ -1079,7 +1079,7 @@ setattr(self, 'drawChart', drawChart)
         sys.exit(0)
 
     def mouseReleaseEvent(self, event):
-        if event.button() == BUTTONS['left'] and self.drawing == True:
+        if event.button() == BUTTONS['left'] and self.drawing is True:
             self.drawing = False
             self.path = None
 
@@ -1205,14 +1205,14 @@ def _is_grim_installed():
             check=True,
         )
         return True
-    except:
+    except Exception:
         return False
 
 
 def _is_pillow_installed():
     try:
         return True
-    except:
+    except Exception:
         return False
 
 
@@ -1246,7 +1246,7 @@ def _get_screens(app):
                 'Warning: All screens seems to be blank (e.g. black). It means your system configuration may not be supported.'
             )
         return screenshots
-    except:
+    except Exception:
         print('Warning: Unable to take screenshots of your screens. Your system configuration may not be supported.')
 
 
@@ -1261,7 +1261,7 @@ def _is_transparency_supported():
         else:
             print(warn)
             return False
-    except:
+    except Exception:
         print(warn)
         return False
 
