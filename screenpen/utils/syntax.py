@@ -8,7 +8,7 @@ from screenpen.screenpen import pyqt_version
 
 if pyqt_version == 5:
     from PyQt5.QtCore import QRegExp
-    from PyQt5.QtGui import QColor, QTextCharFormat, QFont, QSyntaxHighlighter
+    from PyQt5.QtGui import QColor, QFont, QSyntaxHighlighter, QTextCharFormat
     
     FONT_STYLE = {
         'bold': QFont.Bold,
@@ -186,7 +186,7 @@ if pyqt_version == 5:
 
 elif pyqt_version == 6:
     from PyQt6.QtCore import QRegularExpression as QRegExp
-    from PyQt6.QtGui import QColor, QTextCharFormat, QFont, QSyntaxHighlighter
+    from PyQt6.QtGui import QColor, QFont, QSyntaxHighlighter, QTextCharFormat
     
     FONT_STYLE = {
         'bold': 700,
