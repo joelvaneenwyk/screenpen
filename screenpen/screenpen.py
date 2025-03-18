@@ -57,16 +57,7 @@ from itertools import groupby
 if pyqt_version == 5:
     from PyQt5 import QtCore, QtGui, QtWidgets
     from PyQt5.QtCore import QPoint, QSize, Qt
-    from PyQt5.QtGui import (
-        QColor,
-        QCursor,
-        QIcon,
-        QKeySequence,
-        QPalette,
-        QPixmap,
-        QScreen,
-        QGuiApplication,
-    )
+    from PyQt5.QtGui import QColor, QCursor, QGuiApplication, QIcon, QKeySequence, QPalette, QPixmap, QScreen
     from PyQt5.QtWidgets import (
         QAction,
         QApplication,
@@ -232,7 +223,7 @@ elif pyqt_version == 6:
     )
     from PyQt6.QtWidgets import (
         QApplication,
-        QColorDialog,  # QShortcut
+        QColorDialog,
         QDialog,
         QDialogButtonBox,
         QGridLayout,
