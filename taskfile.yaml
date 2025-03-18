@@ -2,6 +2,10 @@
 
 version: "3"
 
+env:
+  UV_PYTHON: 3.9
+  UV_PYTHON_PREFERENCE: only-managed
+
 tasks:
   default:
     cmds:
@@ -12,12 +16,23 @@ tasks:
     cmds:
       - task: screenpen:qt6
 
-  qt5:
+  format:
+    deps: [sync:extras]
+    desc: Format code
+    cmds:
+      - cmd: uv run isort .
+      - cmd: uv run ruff check --fix --unsafe-fixes
+      - cmd: uv run ruff format .
+      - cmd: uv run mypy . || true
+
+  sync:extras:
+    aliases: [qt5]
     cmds:
       - cmd: rm -f uv.lock
       - cmd: uv sync --all-extras
 
-  qt6:
+  sync:
+    aliases: [qt6]
     cmds:
       - cmd: rm -f uv.lock
       - cmd: uv sync
@@ -33,3 +48,10 @@ tasks:
     aliases: [spqt6, sp6]
     cmds:
       - cmd: uv run screenpen
+
+  ci:
+    deps: [format]
+    desc: Run CI
+    cmds:
+      - task: screenpen:qt5
+      - task: screenpen:qt6
