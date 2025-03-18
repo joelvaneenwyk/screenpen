@@ -376,11 +376,10 @@ elif pyqt_version == 6:
 
 from matplotlib.backends.qt_compat import QtCore, QtWidgets
 
-if QtCore.qVersion() >= '5.':
+if pyqt_version == 5:
     from matplotlib.backends.backend_qt5agg import FigureCanvas
 else:
-    from matplotlib.backends.backend_qt4agg import FigureCanvas
-
+    from matplotlib.backends.backend_qtagg import FigureCanvas
 
 dir_path = os.path.dirname(os.path.realpath(__file__))
 syntax_py_path = f'{dir_path}/utils/syntax.py'

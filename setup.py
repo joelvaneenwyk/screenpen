@@ -2,7 +2,7 @@ import os
 
 from setuptools import setup
 
-version = {}
+version: dict[str, str] = {}
 
 try:
     version_path = os.path.join(os.path.dirname(__file__), 'screenpen', 'version.py')
