@@ -1,14 +1,35 @@
 # https://taskfile.dev
 
-version: '3'
-
-vars:
-  GREETING: Hello, World!
+version: "3"
 
 tasks:
   default:
     cmds:
-      - cmd: rm -f uv.lock && uv sync
+      - task: screenpen
+
+  screenpen:
+    desc: Run screenpen
+    cmds:
+      - task: screenpen:qt6
+
+  qt5:
+    cmds:
+      - cmd: rm -f uv.lock
+      - cmd: uv sync --all-extras
+
+  qt6:
+    cmds:
+      - cmd: rm -f uv.lock
+      - cmd: uv sync
+
+  screenpen:qt5:
+    deps: [qt5]
+    aliases: [spqt5, sp5]
+    cmds:
       - cmd: uv run screenpen
-      - cmd: rm -f uv.lock && uv sync --all-extras
+
+  screenpen:qt6:
+    deps: [qt6]
+    aliases: [spqt6, sp6]
+    cmds:
       - cmd: uv run screenpen
